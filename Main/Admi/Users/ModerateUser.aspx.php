@@ -8,7 +8,7 @@ use UserControls\Admi\Header;
 use UserControls\Admi\Footer;
 
 $authUser = Auth::GetAuthenticatedUserInfo();
-if (!$authUser || $authUser['id'] !== 1) {
+if (!$authUser || (int)$authUser['id'] !== 1) {
     header('Location: /');
     exit;
 }
@@ -75,6 +75,19 @@ $punishments = [];
 if ($targetUser) {
     Punishment::deactivateExpiredPunishments();
     $punishments = Punishment::getPunishmentsByUserIDPaged(0, 20, $targetUser['id']);
+}
+
+$skipUrl = '/Admi/Users/Moderate.aspx';
+if ($targetUser) {
+    $skippedRaw = $_GET['skipped'] ?? '';
+    $skipped = is_string($skippedRaw) ? array_filter(array_map('intval', explode(',', $skippedRaw))) : [];
+    $skipped[] = (int) $targetUser['id'];
+    $skipped = array_values(array_unique($skipped));
+    $nextStmt = $conn->query("SELECT user_id FROM punishments WHERE active = TRUE AND user_id NOT IN (" . implode(',', $skipped) . ") ORDER BY start_date ASC LIMIT 1");
+    $nextId = $nextStmt ? $nextStmt->fetchColumn() : false;
+    if ($nextId) {
+        $skipUrl = '/Admi/Users/ModerateUser.aspx?ID=' . (int) $nextId . '&skipped=' . implode(',', $skipped);
+    }
 }
 
 $memNames = [0 => 'Free Member', 1 => 'Builders Club', 2 => 'Turbo BC', 3 => 'Outrageous BC'];
@@ -241,21 +254,22 @@ $autofill = ['Spam', 'Swear', 'Personal Info', 'Spam Alt', 'Dating', 'Inappropri
                         <b>Internal Note:</b><br>
                         <textarea name="internal_note" rows="4" style="width:100%;font-size:11px;"></textarea>
                         <br><br>
-                        <label><input type="checkbox" name="escalate_report"> <b>Escalate Report</b></label><br><br>
-                        <label><input type="checkbox" name="scrub_username"> <b>Scrub User Name</b></label>
+                        <label><input type="checkbox" name="escalate_report"> <b>Escalate Report:</b></label> For abuse reports which contain threats, suicide alerts, and/or child endangerments or a paying customer has a bad name.<br><br>
+                        <label><input type="checkbox" name="scrub_username"> <b>Scrub User Name:</b></label> This will set the user's name to [Content Deleted]. Making it impossible for them to log in. It will also delete this account.
                     </div>
                 </div>
 
                 <br>
                 <div style="text-align:center;">
                     <input type="submit" value="Submit" style="padding:4px 40px;font-size:12px;margin-right:10px;">
-                    <a href="/Admi/Users/ModerateUser.aspx"><input type="button" value="Skip"
+                    <a href="<?= htmlspecialchars($skipUrl) ?>"><input type="button" value="Skip"
                             style="padding:4px 40px;font-size:12px;"></a>
                 </div>
             </form>
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+            <div>
             <div style="background:#c8a000;border:2px solid #8b6f00;padding:0;width:200px;">
                 <div style="background:#c8a000;padding:4px 8px;font-weight:bold;font-size:12px;">
                     <?= htmlspecialchars($targetUser['username']) ?>
@@ -282,6 +296,27 @@ $autofill = ['Spam', 'Swear', 'Personal Info', 'Spam Alt', 'Dating', 'Inappropri
                     </div>
                 </div>
                 <div style="background:#c8a000;text-align:center;padding:2px;font-size:10px;">Moderation Card</div>
+            </div>
+
+            <div style="margin-top:8px;">
+                <div style="background:#c8a000;color:#000;font-weight:bold;padding:4px 8px;font-size:12px;">Cheat Detections</div>
+                <table border="1" cellpadding="3" cellspacing="0"
+                    style="border-collapse:collapse;font-size:11px;width:100%;background:#f9f0d0;">
+                    <thead style="background:#7a5c00;color:#fff;">
+                        <tr>
+                            <th>ID</th>
+                            <th>Action</th>
+                            <th>Detected Behavior</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" style="text-align:center;padding:6px;">No Results Found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
             </div>
 
             <div style="flex:1;">

@@ -7,7 +7,7 @@ use UserControls\Admi\Header;
 use UserControls\Admi\Footer;
 
 $authUser = Auth::GetAuthenticatedUserInfo();
-if (!$authUser || $authUser['id'] !== 1) { header('Location: /'); exit; }
+if (!$authUser || (int)$authUser['id'] !== 1) { header('Location: /'); exit; }
 
 $targetId = (int)($_GET['ID'] ?? 0);
 $targetUser = null;

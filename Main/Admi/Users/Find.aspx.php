@@ -5,7 +5,7 @@ use UserControls\Admi\Header;
 use UserControls\Admi\Footer;
 
 $authUser = Auth::GetAuthenticatedUserInfo();
-if (!$authUser || $authUser['id'] !== 1) { header('Location: /'); exit; }
+if (!$authUser || (int)$authUser['id'] !== 1) { header('Location: /'); exit; } // this is temporary i promise
 
 $usernameKw = trim($_GET['username'] ?? '');
 $idKw       = trim($_GET['userid'] ?? '');

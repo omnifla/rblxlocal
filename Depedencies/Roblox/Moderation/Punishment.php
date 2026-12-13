@@ -60,12 +60,24 @@ class Punishment
 
     public static function getPunishmentsByUserIDPaged(int $offset, int $limit, int $userId): array
     {
+        return self::getUserPunishmentsPaged($offset, $limit, $userId, false);
+    }
+
+    public static function getActivePunishmentsByUserIDPaged(int $offset, int $limit, int $userId): array
+    {
+        return self::getUserPunishmentsPaged($offset, $limit, $userId, true);
+    }
+
+    private static function getUserPunishmentsPaged(int $offset, int $limit, int $userId, bool $activeOnly): array
+    {
         self::deactivateExpiredPunishments();
         global $conn;
+        $activeCondition = $activeOnly ? ' AND active = TRUE' : '';
         $stmt = $conn->prepare("
             SELECT id, user_id, punishment_type, reason, start_date, end_date, active, moderator_id
             FROM punishments
             WHERE user_id = :uid
+            $activeCondition
             ORDER BY start_date DESC
             LIMIT :limit OFFSET :offset
         ");
@@ -86,7 +98,7 @@ class Punishment
             $p->startDate = $row['start_date'] ?? null;
             $p->endDate = $row['end_date'] ?? null;
             $p->active = (bool) $row['active'];
-            $p->moderatorId = (int) $row['moderator_id'] !== null ? (int) $row['moderator_id'] : 1;
+            $p->moderatorId = $row['moderator_id'] !== null ? (int) $row['moderator_id'] : null;
             $p->ipAddress = null;
             $result[] = $p;
         }

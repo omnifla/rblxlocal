@@ -47,12 +47,26 @@ $creator_info = [ // placeholder data, should be replaced to use the db
 ];
 // fetch user
 $player = Auth::GetAuthenticatedUser();
-if($player == null){
+$isUnder13 = true;
+if ($player == null) {
     $player = [
-        "username" => "Guest ". rand(1,9999),
+        "username" => "Guest " . rand(1, 9999),
         "id" => rand(-9999999999, 0),
     ];
+} else {
+    if (!empty($player['birthdate'])) {
+        try {
+            $birthDate = new \DateTime($player['birthdate']);
+            $age = $birthDate->diff(new \DateTime())->y;
+            $isUnder13 = $age < 13;
+        } catch (\Exception $e) {
+            $isUnder13 = true;
+        }
+    } else {
+        $isUnder13 = true;
+    }
 }
+
 // format the script into JSON:
 $formatedScript = [
     "ClientPort" => (int)$clientPort,
@@ -62,7 +76,7 @@ $formatedScript = [
     "PingInterval" => 120,
     "UserName" => $player['username'],
     "UserId" => $player['id'],
-    "SuperSafeChat" => false, // should be set to true for under 13 accounts or unauthenticated users.
+    "SuperSafeChat" => $isUnder13,
     "CharacterAppearance" => "http://{$site_properties['hostname']}/Asset/CharacterFetch.ashx?userId={$player['id']}&placeId={$placeId}", // TODO: fetch from db
     "ClientTicket" => "",
     "GameId" => $jobId,
@@ -80,7 +94,7 @@ $formatedScript = [
     "AccountAge" => 0,
     "IsRobloxPlace" => true, // if we want to make teleport work.
     "GenerateTeleportJoin" => false,
-    "IsUnknownOrUnder13" => true,
+    "IsUnknownOrUnder13" => $isUnder13,
     "SessionId" => "",
     "FollowUserId" => 0,
 ];

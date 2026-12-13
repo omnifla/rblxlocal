@@ -27,7 +27,7 @@ function sanitize_forum_html($html)
     return preg_replace('#<script\b[^>]*>(.*?)</script>#is', '', $html);
 }
 
-$page_title = 'Preview: ' . htmlspecialchars($subject);
+$page_title = 'Preview: ' . htmlspecialchars($subject, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 
 SiteHeader::render(["pageTitle" => $page_title]); // is this supposed to be here??
 ?>
@@ -103,7 +103,7 @@ SiteHeader::render(["pageTitle" => $page_title]); // is this supposed to be here
                                             <td colspan="2"><span class="normalTextSmaller">Just now</span></td>
                                         </tr>
                                         <tr>
-                                            <td valign="top" colspan="2" style="height:125px;"><span class="normalTextSmall notranslate"><?= nl2br(sanitize_forum_html($content)) ?></span></td>
+                                            <td valign="top" colspan="2" style="height:125px;"><span class="normalTextSmall notranslate"><?= nl2br(htmlspecialchars($content, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) ?></span></td>
                                         </tr>
                                     </tbody>
                                 </table>

@@ -9,7 +9,7 @@ use UserControls\Admi\Header;
 use UserControls\Admi\Footer;
 
 $authUser = Auth::GetAuthenticatedUserInfo();
-if (!$authUser || $authUser['id'] !== 1) {
+if (!$authUser || (int)$authUser['id'] !== 1) {
     header("Location: /");
     exit;
 }

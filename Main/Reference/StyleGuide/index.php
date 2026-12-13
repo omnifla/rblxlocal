@@ -75,6 +75,15 @@ use UserControls\Navigation\SiteFooter;
             border-radius:5px;
         }
     </style>
+    <script type="text/javascript" src="/js/modules/jQuery.js"></script>
+    <script type="text/javascript" src="/js/jquery/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="//ajax.aspnetcdn.com/ajax/jQuery/jquery-1.11.1.min.js"></script>
+    <script type="text/javascript">window.jQuery || document.write("<script type='text/javascript' src='/js/jquery/jquery-1.11.1.js'><\/script>")</script>
+    <script type="text/javascript" src="//ajax.aspnetcdn.com/ajax/jquery.migrate/jquery-migrate-1.2.1.min.js"></script>
+    <script type="text/javascript">window.jQuery || document.write("<script type='text/javascript' src='/js/jquery/jquery-migrate-1.2.1.js'><\/script>")</script>
+    <script type="text/javascript" src="//ajax.aspnetcdn.com/ajax/4.0/1/MicrosoftAjax.js"></script>
+    <script type="text/javascript">window.Sys || document.write("<script type='text/javascript' src='/js/Microsoft/MicrosoftAjax.js'><\/script>")</script>
+    <script type="text/javascript" src="/JS/Modules/Widgets/DropdownMenu.js"></script>
 </head>
 
 <body><h1>Roblox Styleguide Reference</h1><br>
@@ -131,8 +140,8 @@ use UserControls\Navigation\SiteFooter;
         <div class="doc-section">
             <div class="hint-text">Example</div><hr>
             <div class="roblox-reference-block">
-                <div class="tool-tip"><img src="/web/20140516222548im_/http://www.roblox.com/images/UI/img-tail-left.png" class="right">tool-tip left.<div>Multiline!</div><div>Amazing!</div></div><br>
-                <div class="tool-tip"><img src="/web/20140516222548im_/http://www.roblox.com/images/UI/img-tail-left.png" class="left">tool-tip left.<div>Multiline!</div><div>Amazing!</div></div> 
+                <div class="tool-tip"><img src="/images/UI/img-tail-left.png" class="right">tool-tip left.<div>Multiline!</div><div>Amazing!</div></div><br>
+                <div class="tool-tip"><img src="/images/UI/img-tail-left.png" class="left">tool-tip left.<div>Multiline!</div><div>Amazing!</div></div> 
                 <p>Tooltip with Info Icon<span class="info-tool-tip tooltip" title="This is an informational tooltip using tipsy."></span></p>
                 <p><span class="status-confirm">Confirmation message span.</span></p>
                 <p><span class="status-error">Error message span.</span></p>
@@ -250,7 +259,7 @@ use UserControls\Navigation\SiteFooter;
                     <div class="tab-active">Tab B</div>
                     <div>Tab C</div>
                 </div>
-                <script type="text/javascript" src="/web/20140516222548js_/http://www.roblox.com/js/widgets/tabs.js" data-readme="Can go at end of file."></script>
+                <script type="text/javascript" src="/js/widgets/tabs.js" data-readme="Can go at end of file."></script>
             <hr class=""><div class="hint-text">Code</div><pre class=""><code class="html"><span class="tag">&lt;div</span><span class="attr-key"> class=</span><span class="attr-value">"tab-container"</span><span class="tag">&gt;</span><br class="">  <span class="tag">&lt;div</span><span class="tag">&gt;</span>Tab A<span class="tag">&lt;/div&gt;</span><br class="">  <span class="tag">&lt;div</span><span class="attr-key"> class=</span><span class="attr-value">"tab-active"</span><span class="tag">&gt;</span>Tab B<span class="tag">&lt;/div&gt;</span><br class="">  <span class="tag">&lt;div</span><span class="tag">&gt;</span>Tab C<span class="tag">&lt;/div&gt;</span><br class=""><span class="tag">&lt;/div&gt;</span><br class=""><span class="tag">&lt;div</span><span class="tag">&gt;</span><br class="">  <span class="tag">&lt;div</span><span class="tag">&gt;</span>Tab A<span class="tag">&lt;/div&gt;</span><br class="">  <span class="tag">&lt;div</span><span class="attr-key"> class=</span><span class="attr-value">"tab-active"</span><span class="tag">&gt;</span>Tab B<span class="tag">&lt;/div&gt;</span><br class="">  <span class="tag">&lt;div</span><span class="tag">&gt;</span>Tab C<span class="tag">&lt;/div&gt;</span><br class=""><span class="tag">&lt;/div&gt;</span><br class=""><span class="tag">&lt;script</span><span class="attr-key"> type=</span><span class="attr-value">"text/javascript"</span><span class="attr-key"> src=</span><span class="attr-value">"/js/widgets/tabs.js"</span><span class="attr-key"> data-readme=</span><span class="attr-value">"Can go at end of file."</span><span class="tag">&gt;</span><span class="tag">&lt;/script&gt;</span><br class=""></code></pre></div>
         </div>
 
