@@ -1,7 +1,11 @@
 <?php
 require_once $_SERVER['DOCUMENT_ROOT'] . '/../config/main.php';
+use Roblox\Authentication as Auth;
 use UserControls\Admi\Header;
 use UserControls\Admi\Footer;
+
+$authUser = Auth::GetAuthenticatedUserInfo();
+if (!$authUser || (int)$authUser['id'] !== 1) { header('Location: /'); exit; }
 
 $keyword  = trim($_POST['keyword'] ?? '');
 $sortBy   = $_POST['sort'] ?? 'date';
