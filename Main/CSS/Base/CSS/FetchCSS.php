@@ -68,7 +68,7 @@ if (isset($css_bundle_hashes[$path])) {
                 if (is_writable($dir)) {
                     $result = @file_put_contents($realPath, $remoteContent);
                     if ($result === false) {
-                        echo("// Failed to write file: $realPath");
+                        echo("// Failed to write file: " . htmlentities($realPath, ENT_QUOTES));
                     }
                 } else {
                     echo("// Directory not writable: $dir");
