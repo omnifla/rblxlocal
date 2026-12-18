@@ -81,4 +81,33 @@ catch(PDOException $e) {
     exit("Connection failed for the ROBLOX Database: " . $e->getMessage());  
 }
 
+// Aikido Zen: set the current user (if a session is already active) and check the blocking decision
+if (extension_loaded('aikido')) {
+    if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['id'])) {
+        \aikido\set_user((string)$_SESSION['id']);
+    }
+
+    $decision = \aikido\should_block_request();
+    if ($decision->block) {
+        if ($decision->type == "blocked") {
+            http_response_code(403);
+            exit($decision->trigger == "user" ? "Your user is blocked!" : "You are blocked!");
+        }
+        elseif ($decision->type == "ratelimited") {
+            http_response_code(429);
+            header("Retry-After: " . (string)$decision->retry_after);
+            if ($decision->trigger == "user") {
+                exit("Your user exceeded the rate limit for this endpoint!");
+            }
+            elseif ($decision->trigger == "ip") {
+                exit("Your IP ({$decision->ip}) exceeded the rate limit for this endpoint!");
+            }
+            elseif ($decision->trigger == "group") {
+                exit("Your group exceeded the rate limit for this endpoint!");
+            }
+            exit("Rate limit exceeded!");
+        }
+    }
+}
+
 // remove maintenance stuff cuz it dosen't work
